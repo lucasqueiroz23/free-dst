@@ -23,6 +23,7 @@
 ## Arquivos
 
 Os arquivos abaixo são os que configuramos para o trabalho.
+A versão completa deles encontra-se neste repositório.
 
 - `/etc/rc.conf`: Arquivo de configurações globais do sistema.
   No `rc.conf`, é feita a configuração do DHCP, NAT, DNS, subrede, interfaces de rede, routing e firewall.
