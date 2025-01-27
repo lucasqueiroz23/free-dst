@@ -134,6 +134,8 @@ service isc-dhcpd restart
 
 Ou, simplesmente, execute o script `setup.sh`.
 
+No cliente que recebe o IP, use o comando `cat /var/lib/dhcp/dhclient.leases` para verificar o tempo que aquele IP irá durar.
+
 ### Implementação do NAT
 
 No arquivo `/etc/rc.conf`, adicione as seguintes linhas:
