@@ -38,3 +38,9 @@ Os arquivos abaixo são os que configuramos para o trabalho.
 
 - `/boot/loader.conf`: Arquivo para configurar o boot loader
   No arquivo `loader.conf`, é configurado o bootloader. No nosso contexto, configurá-lo é necessário para ligar o firewall.
+
+## Como implementar a rede LAN
+
+## Como validar a configuração da rede LAN
+
+## Limitações conhecidas
