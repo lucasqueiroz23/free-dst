@@ -181,6 +181,57 @@ Neste momento, estamos habilitando o Firewall no boot. Portanto, é preciso util
 
 ## Como validar a configuração da rede LAN
 
+### 1. Testes para NAT:
+#### 1.1 Verificação de Conectividade
+- **Ping**: A partir de um cliente na LAN, execute um `ping` para um endereço conhecido dentro do NAT e para o gateway da rede (`192.168.133.1`) e confirme se há resposta.
+
+- **Traceroute**: Utilize `traceroute` para mapear o caminho dos pacotes e verificar se o tráfego está passando corretamente pelo roteador.
+
+- **Teste de Isolamento**: Tente acessar dispositivos em outras redes (fora da LAN privada). 
+
+**Observação:** A rede da UNB filtra pacotes. Portanto, os clientes na LAN devem enviar pacotes ICMP apenas para dispositivos fora do NAT, mas dentro da rede da UNB.
+
+### 2. Testes para DHCP
+
+#### 2.1 Reserva de Endereço Fixo
+
+- **Teste de Reserva**: Reinicie um cliente configurado para receber sempre o mesmo IP via reserva DHCP e confirme se o endereço atribuído permanece constante conforme esperado.
+
+#### 2.2 Atribuição de Endereço IP
+
+- **Verificação do IP**: Certifique-se de que o endereço IP atribuído ao cliente está dentro do intervalo correto da LAN e de acordo com as configurações do servidor DHCP.
+
+#### 2.3 Análise dos Logs DHCP
+
+- **Acesso aos Logs**: Verifique os arquivos de log do servidor DHCP (`/var/log/messages`). Busque entradas relacionadas às concessões de IP para validar a operação do serviço.
+
+### 3. Testes para DNAT
+
+#### 3.1 Redirecionamento de Porta
+
+1. **Preparação**:
+	- No cliente da **LAN**, inicie um serviço **TCP** na porta **8080** utilizando `netcat` (`nc`):
+		```
+		nc -lvnp 8080
+		```
+3. **Teste de Conexão**:
+	- A partir de um equipamento na rede WAN, tente acessar o serviço usando ferramentas como telnet ou netcat:
+	- **Exemplo com telnet**:
+		```
+		telnet <IP_WAN> 80
+		```
+	- **Exemplo com netcat**:
+		```
+		nc -v <IP_WAN> 80
+		```
+4. **Verificação do Redirecionamento**:
+	-   Confirme que a conexão foi corretamente encaminhada para a porta 8080 no cliente da LAN.
+	-   Isso pode ser validado por meio da resposta do servidor TCP ou analisando os logs do serviço no cliente.
+
+#### 3.2 Monitoramento de Pacotes
+
+- **Ferramenta de Análise**: Utilize `tcpdump` no roteador e no cliente para capturar pacotes e verificar se o tráfego está sendo redirecionado corretamente da porta 80 para a porta 8080.
+
 ## Limitações conhecidas
 
 - A configuração da sub-rede é cabeada, ou seja, não há como entrar na sub-rede via WiFi.
