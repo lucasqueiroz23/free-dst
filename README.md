@@ -185,7 +185,15 @@ Neste momento, estamos habilitando o Firewall no boot. Portanto, é preciso util
 #### 1.1 Verificação de Conectividade
 - **Ping**: A partir de um cliente na LAN, execute um `ping` para um endereço conhecido dentro do NAT e para o gateway da rede (`192.168.133.1`) e confirme se há resposta.
 
+  ```
+  ping 192.168.133.1
+  ```
+
 - **Traceroute**: Utilize `traceroute` para mapear o caminho dos pacotes e verificar se o tráfego está passando corretamente pelo roteador.
+
+  ```
+  traceroute <destino>
+  ```
 
 - **Teste de Isolamento**: Tente acessar dispositivos em outras redes (fora da LAN privada). 
 
@@ -200,6 +208,12 @@ Neste momento, estamos habilitando o Firewall no boot. Portanto, é preciso util
 #### 2.2 Atribuição de Endereço IP
 
 - **Verificação do IP**: Certifique-se de que o endereço IP atribuído ao cliente está dentro do intervalo correto da LAN e de acordo com as configurações do servidor DHCP.
+
+Utilize o comando:
+
+```
+ifconfig
+```
 
 #### 2.3 Análise dos Logs DHCP
 
@@ -231,6 +245,10 @@ Neste momento, estamos habilitando o Firewall no boot. Portanto, é preciso util
 #### 3.2 Monitoramento de Pacotes
 
 - **Ferramenta de Análise**: Utilize `tcpdump` no roteador e no cliente para capturar pacotes e verificar se o tráfego está sendo redirecionado corretamente da porta 80 para a porta 8080.
+
+  ```
+  tcpdump -i <interface> port 80 or port 8080
+  ```
 
 ## Limitações conhecidas
 
